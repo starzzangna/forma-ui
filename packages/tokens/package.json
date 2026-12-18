@@ -1,0 +1,13 @@
+{
+  "name": "@forma-ui/tokens",
+  "version": "0.1.0",
+  "files": [
+    "theme.css"
+  ],
+  "exports": {
+    "./theme.css": "./theme.css"
+  },
+  "sideEffects": [
+    "*.css"
+  ]
+}

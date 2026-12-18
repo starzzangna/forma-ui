@@ -1,0 +1,405 @@
+@import "@forma-ui/tokens/theme.css";
+:where(
+  .fu-button,
+  .fu-input,
+  .fu-dialog,
+  .fu-group,
+  .fu-switch input,
+  .fu-toast,
+  .fu-tabs *,
+  .fu-alert,
+  .fu-close
+) {
+  box-sizing: border-box;
+}
+:where(
+  .fu-button,
+  .fu-choice,
+  .fu-group,
+  .fu-dialog,
+  .fu-tabs,
+  .fu-input,
+  .fu-field,
+  .fu-alert,
+  .fu-toast,
+  .fu-close,
+  .fu-badge
+) {
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--fu-text);
+}
+:where(
+  .fu-button,
+  .fu-input,
+  .fu-choice input,
+  .fu-tabs button,
+  .fu-tabs [role="tabpanel"],
+  .fu-close
+):focus-visible {
+  outline: 3px solid var(--fu-focus);
+  outline-offset: 3px;
+}
+.fu-button,
+.fu-input,
+.fu-close {
+  min-height: 42px;
+  border: 1px solid transparent;
+  border-radius: var(--fu-radius);
+  padding: 9px var(--fu-space-4);
+  background: var(--fu-surface);
+}
+.fu-button,
+.fu-close,
+.fu-tabs button,
+.fu-choice,
+.fu-choice input {
+  cursor: pointer;
+}
+.fu-button,
+.fu-close {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+.fu-button {
+  background: var(--fu-accent);
+  color: var(--fu-on-accent);
+}
+.fu-button[data-variant="outline"] {
+  border-color: var(--fu-edge);
+  background: var(--fu-surface);
+  color: var(--fu-text);
+}
+.fu-button[data-variant="danger"] {
+  color: white;
+  background: #b72437;
+}
+.fu-button:hover:not(:disabled) {
+  filter: brightness(0.91);
+}
+.fu-button:disabled,
+.fu-choice:has(:disabled),
+.fu-input:disabled,
+.fu-tabs button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.fu-load {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: fu-spin 0.8s linear infinite;
+}
+@keyframes fu-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.fu-field {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+.fu-field label,
+.fu-group legend {
+  font-weight: 600;
+}
+.fu-input {
+  width: 100%;
+  color: var(--fu-text);
+  border-color: var(--fu-edge);
+  min-width: 0;
+  padding-inline: 12px;
+  font-weight: 400;
+}
+.fu-input::placeholder,
+.fu-entry > span,
+.fu-hint {
+  color: var(--fu-muted);
+  opacity: 1;
+}
+.fu-entry {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.fu-entry > span {
+  position: absolute;
+  display: flex;
+  left: 13px;
+  pointer-events: none;
+}
+.fu-entry > span + .fu-input {
+  padding-left: 39px;
+}
+.fu-input[aria-invalid="true"] {
+  border-color: var(--fu-negative);
+}
+.fu-hint,
+.fu-error {
+  font-size: 13px;
+}
+.fu-error {
+  color: var(--fu-negative);
+}
+.fu-group {
+  padding: 0;
+  border: none;
+  margin: 0;
+  min-width: 0;
+}
+.fu-group legend {
+  padding: 0;
+  margin-bottom: 4px;
+}
+.fu-choice {
+  display: flex;
+  width: fit-content;
+  gap: 9px;
+  align-items: center;
+  min-height: 32px;
+  font-weight: 500;
+}
+.fu-choice input {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--fu-accent);
+  flex-shrink: 0;
+}
+.fu-switch {
+  width: 100%;
+  justify-content: space-between;
+}
+.fu-switch input {
+  appearance: none;
+  width: 40px;
+  height: 23px;
+  padding: 3px;
+  border-radius: 16px;
+  background: var(--fu-muted);
+  color: var(--fu-surface);
+  transition: background 0.16s;
+}
+.fu-switch input:checked {
+  background: var(--fu-accent);
+  color: var(--fu-on-accent);
+}
+.fu-switch input:before {
+  content: "";
+  display: block;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: transform 0.16s;
+}
+.fu-switch input:checked:before {
+  transform: translateX(17px);
+}
+.fu-tabs {
+  width: 100%;
+}
+.fu-tabs [role="tablist"] {
+  display: flex;
+  border-bottom: 1px solid var(--fu-line);
+  flex-wrap: wrap;
+}
+.fu-tabs button {
+  flex: 1;
+  min-height: 40px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  color: var(--fu-muted);
+  background: none;
+}
+.fu-tabs button[aria-selected="true"] {
+  color: var(--fu-accent);
+  border-color: currentColor;
+}
+.fu-tabs [role="tabpanel"] {
+  padding: 16px 0 4px;
+  color: var(--fu-muted);
+}
+.fu-badge,
+.fu-alert {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  color: var(--tone);
+  background: var(--tone-bg);
+}
+:is(.fu-badge, .fu-alert)[data-tone="positive"] {
+  --tone: var(--fu-positive);
+  --tone-bg: var(--fu-positive-bg);
+}
+:is(.fu-badge, .fu-alert)[data-tone="negative"] {
+  --tone: var(--fu-negative);
+  --tone-bg: var(--fu-negative-bg);
+}
+:is(.fu-badge, .fu-alert)[data-tone="info"] {
+  --tone: var(--fu-info);
+  --tone-bg: var(--fu-info-bg);
+}
+:is(.fu-badge, .fu-alert)[data-tone="warning"] {
+  --tone: var(--fu-warning);
+  --tone-bg: var(--fu-warning-bg);
+}
+.fu-badge {
+  font-size: 13px;
+  line-height: 20px;
+  padding: 3px 10px;
+  font-weight: 600;
+  border-radius: 20px;
+}
+.fu-alert {
+  border-radius: var(--fu-radius);
+  padding: 13px 14px;
+  align-items: start;
+  max-width: 100%;
+}
+.fu-alert > span {
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+}
+.fu-dialog {
+  color: var(--fu-text);
+  background: var(--fu-surface);
+  border: 1px solid var(--fu-line);
+  border-radius: calc(var(--fu-radius) + 6px);
+  width: min(420px, 92vw);
+  padding: 24px;
+  box-shadow: 0 20px 80px #03162227;
+}
+.fu-dialog::backdrop {
+  background: #10192770;
+}
+.fu-head,
+.fu-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.fu-head {
+  margin-bottom: 16px;
+}
+.fu-head h2 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 0;
+}
+.fu-close {
+  min-height: 34px;
+  min-width: 34px;
+  color: inherit;
+  background: transparent;
+  font-size: 21px;
+  line-height: 1;
+  padding: 0;
+}
+.fu-close:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.fu-toast {
+  background: var(--fu-text);
+  color: var(--fu-surface);
+  border-radius: var(--fu-radius);
+  padding: 8px 9px 8px 16px;
+}
+.fu-toast .fu-close:focus-visible {
+  outline-color: currentColor;
+  outline-offset: 0;
+}
+.fu-toast[data-visible="false"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+}
+.fu-skeleton {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+.fu-skeleton i {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--fu-line);
+  animation: fu-pulse 1.4s ease-in-out alternate infinite;
+}
+.fu-skeleton i:first-of-type {
+  width: 64%;
+  height: 18px;
+}
+.fu-skeleton i:last-of-type {
+  width: 78%;
+}
+@keyframes fu-pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+.fu-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fu-skeleton i,
+  .fu-load {
+    animation: none;
+  }
+  .fu-switch input,
+  .fu-switch input:before {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .fu-switch input {
+    border: 1px solid ButtonText;
+    padding: 2px;
+  }
+  .fu-switch input:before {
+    background: ButtonText;
+  }
+  .fu-button,
+  .fu-input,
+  .fu-badge,
+  .fu-alert {
+    border: 1px solid ButtonText;
+  }
+  .fu-tabs button[aria-selected="true"] {
+    border-color: Highlight;
+  }
+  .fu-skeleton i {
+    background: GrayText;
+  }
+}
+@media (max-width: 620px) {
+  .fu-input {
+    font-size: 16px;
+  }
+}

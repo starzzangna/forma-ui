@@ -1,0 +1,88 @@
+:where(:root, [data-forma-brand], [data-forma-mode]) {
+  --fu-radius: 9px;
+  --fu-space-1: 4px;
+  --fu-space-2: 8px;
+  --fu-space-3: 12px;
+  --fu-space-4: 16px;
+  --fu-space-6: 24px;
+  --fu-space-8: 32px;
+}
+:where(:root, [data-forma-brand="stayflow"]) {
+  --fu-brand: #06775c;
+  --fu-bright: #69e4be;
+  --fu-tint: #e4f6ee;
+  --fu-deep: #0e3d33;
+}
+[data-forma-brand="canvas"] {
+  --fu-brand: #6943c3;
+  --fu-bright: #cfbaff;
+  --fu-tint: #f1ebff;
+  --fu-deep: #38285d;
+  --fu-radius: 6px;
+}
+:where(:root, [data-forma-mode="light"], [data-forma-brand]:not([data-forma-mode])) {
+  color-scheme: light;
+  --fu-bg: #f8f9fa;
+  --fu-surface: #fff;
+  --fu-soft: #f2f4f6;
+  --fu-text: #1a222c;
+  --fu-muted: #596574;
+  --fu-line: #dfe4e8;
+  --fu-edge: #848e9a;
+  --fu-focus: #0059b3;
+  --fu-accent: var(--fu-brand);
+  --fu-on-accent: white;
+  --fu-selected: var(--fu-tint);
+  --fu-positive: #106b50;
+  --fu-positive-bg: #e2f6ec;
+  --fu-warning: #8b4a09;
+  --fu-warning-bg: #fff2db;
+  --fu-negative: #af2739;
+  --fu-negative-bg: #ffebee;
+  --fu-info: #265ca9;
+  --fu-info-bg: #eaf2ff;
+}
+[data-forma-mode="dark"] {
+  color-scheme: dark;
+  --fu-bg: #101519;
+  --fu-surface: #1c232a;
+  --fu-soft: #293139;
+  --fu-text: #f4f7f9;
+  --fu-muted: #b1bdc8;
+  --fu-line: #38434d;
+  --fu-edge: #93a4b2;
+  --fu-focus: #facc70;
+  --fu-accent: var(--fu-bright);
+  --fu-on-accent: #101519;
+  --fu-selected: var(--fu-deep);
+  --fu-positive: #7aebbd;
+  --fu-positive-bg: #123c31;
+  --fu-warning: #ffd28a;
+  --fu-warning-bg: #4b3316;
+  --fu-negative: #ffaab4;
+  --fu-negative-bg: #541d27;
+  --fu-info: #a7ceff;
+  --fu-info-bg: #1e3658;
+}
+[data-forma-mode="contrast"] {
+  color-scheme: dark;
+  --fu-bg: black;
+  --fu-surface: black;
+  --fu-soft: #161616;
+  --fu-text: white;
+  --fu-muted: white;
+  --fu-line: white;
+  --fu-edge: white;
+  --fu-focus: #00fffa;
+  --fu-accent: yellow;
+  --fu-on-accent: black;
+  --fu-selected: #262600;
+  --fu-positive: #80ffac;
+  --fu-positive-bg: black;
+  --fu-warning: yellow;
+  --fu-warning-bg: black;
+  --fu-negative: #ffabad;
+  --fu-negative-bg: black;
+  --fu-info: #81d8ff;
+  --fu-info-bg: black;
+}

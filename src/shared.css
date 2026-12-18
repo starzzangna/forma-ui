@@ -1,0 +1,52 @@
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+@import "@forma-ui/react/styles.css";
+.fu-demo {
+  color: var(--fu-text);
+  font:
+    15px / 1.6 "Pretendard Variable",
+    sans-serif;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.fu-demo p {
+  margin: 0;
+  color: var(--fu-muted);
+}
+.fu-demo h2 {
+  margin: 0;
+  color: var(--fu-text);
+  font-size: 20px;
+}
+.fu-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.fu-row small {
+  flex-basis: 100%;
+  text-align: center;
+}
+.fu-stack {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.fu-story {
+  box-sizing: border-box;
+  padding: 32px 24px;
+  background: var(--fu-surface);
+  width: 100%;
+  min-height: 220px;
+}
+.fu-story > main {
+  max-width: 400px;
+  margin: auto;
+}
+.fu-story > main > h1 {
+  font-size: 24px;
+  margin: 0 0 18px;
+}

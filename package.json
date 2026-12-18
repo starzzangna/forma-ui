@@ -1,0 +1,45 @@
+{
+  "name": "forma-ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4210 --strictPort",
+    "preview": "vite preview --host 127.0.0.1 --port 4211 --strictPort",
+    "build": "pnpm build:ui && vite build --base=./ && pnpm build:storybook",
+    "build:ui": "pnpm --filter @forma-ui/react build",
+    "storybook": "storybook dev -p 6006 -h 127.0.0.1 --disable-telemetry",
+    "build:storybook": "storybook build -o dist/storybook --disable-telemetry",
+    "lint": "biome lint src packages/react/src packages/react/styles.css packages/tokens tests .storybook vite.config.ts playwright.config.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "verify": "pnpm lint && pnpm typecheck && pnpm build && pnpm test"
+  },
+  "dependencies": {
+    "@forma-ui/react": "workspace:*",
+    "@forma-ui/tokens": "workspace:*",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "lucide-react": "^0.577.0",
+    "pretendard": "1.3.9"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/node": "^24",
+    "@playwright/test": "1.66.1",
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.11",
+    "typescript": "~5.9.3",
+    "vite": "8.4.4",
+    "@vitejs/plugin-react": "6.3.1",
+    "storybook": "11.0.7",
+    "@storybook/react-vite": "11.0.7",
+    "@storybook/addon-a11y": "11.0.7",
+    "@storybook/addon-docs": "11.0.7"
+  }
+}
